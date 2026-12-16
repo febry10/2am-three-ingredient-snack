@@ -49,6 +49,10 @@ def validate(text):
     ]
     if [s[0] for s in steps] != ["1", "2", "3"]:
         return "recipe steps must be numbered 1, 2, 3 in order"
+    # No step may be an empty number: every step line must carry an
+    # instruction after "N. " — a bare number is unreadable.
+    if any(not step[3:].strip() for step in steps):
+        return "recipe step must have text after its number"
     text.encode("utf-8")  # raises if not encodable
     return None
 
