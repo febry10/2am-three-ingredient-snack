@@ -40,6 +40,15 @@ def validate(text):
     ingredients = text.split("Ingredients:", 1)[1].split(".", 1)[0]
     if ingredients.count(",") != 2:
         return "recipe must name exactly three ingredients"
+    # The steps must be numbered 1, 2, 3 in order — a recipe whose steps
+    # are out of order or unnumbered is not followable half-asleep.
+    steps = [
+        line
+        for line in text.split("\n")
+        if line[:2] in ("1.", "2.", "3.") and line[2:3] == " "
+    ]
+    if [s[0] for s in steps] != ["1", "2", "3"]:
+        return "recipe steps must be numbered 1, 2, 3 in order"
     text.encode("utf-8")  # raises if not encodable
     return None
 
